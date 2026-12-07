@@ -29,8 +29,8 @@ pub fn product_name(id: u16) -> Option<&'static str> {
 pub fn dlac_text(b: &[u8]) -> String {
     let mut out = String::new();
 
-    for c in b.chunks_exact(3) {
-        let v = ((c[0] as u32) << 16) | ((c[1] as u32) << 8) | c[2] as u32;
+    for &[b0, b1, b2] in b.as_chunks::<3>().0 {
+        let v = ((b0 as u32) << 16) | ((b1 as u32) << 8) | b2 as u32;
 
         for shift in [18, 12, 6, 0] {
             match DLAC[((v >> shift) & 0x3F) as usize] {
@@ -68,9 +68,11 @@ pub fn dlac_encode(text: &str) -> Vec<u8> {
     }
 
     codes
-        .chunks_exact(4)
-        .flat_map(|c| {
-            let v = (c[0] << 18) | (c[1] << 12) | (c[2] << 6) | c[3];
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .flat_map(|&[c0, c1, c2, c3]| {
+            let v = (c0 << 18) | (c1 << 12) | (c2 << 6) | c3;
             [(v >> 16) as u8, (v >> 8) as u8, v as u8]
         })
         .collect()

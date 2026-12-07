@@ -97,10 +97,10 @@ impl Demodulator {
             }
         }
 
-        let mut pairs = rest.chunks_exact(2);
-        samples.extend(pairs.by_ref().map(|p| u8_iq(p[0], p[1])));
+        let (pairs, remainder) = rest.as_chunks::<2>();
+        samples.extend(pairs.iter().map(|&[i, q]| u8_iq(i, q)));
 
-        if let [i] = pairs.remainder() {
+        if let [i] = remainder {
             self.pending_byte = Some(*i);
         }
 
