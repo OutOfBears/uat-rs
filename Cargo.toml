@@ -1,0 +1,9 @@
+[package]
+name = "uat-rs"
+version = "0.1.0"
+edition = "2024"
+repository = "https://github.com/outofbears/uat-rs"
+license = "MIT"
+description = "Rust parser for decoding RTL-SDR written from the UAT frame format."
+authors = ["Jack Fox <jack@infernal.io>"]
+keywords = ["uat", "parser", "decoder"]
